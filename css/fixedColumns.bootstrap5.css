@@ -89,15 +89,21 @@ table.dataTable.table-bordered td {
   border-right-width: 0;
   border-top-width: 0;
 }
+table.dataTable.table-bordered > :not(caption) > * > * {
+  border-bottom-width: var(--bs-border-width);
+}
+table.dataTable.table-bordered > thead > * > * {
+  border-top-width: var(--bs-border-width) !important;
+  border-bottom-width: 0 !important;
+}
+table.dataTable.table-bordered tr:last-child th, table.dataTable.table-bordered tr:last-child td {
+  border-bottom: var(--bs-border-width) var(--bs-table-border-color) var(--bs-border-style);
+}
 table.dataTable.table-bordered th:last-child,
 table.dataTable.table-bordered td:last-child {
   border-right: 1px solid #dee2e6;
+  border-right-color: var(--bs-table-border-color);
 }
-table.dataTable.table-bordered tr:last-child th,
-table.dataTable.table-bordered tr:last-child td {
-  border-bottom-width: 0;
-}
-
 table.dataTable thead tr > .dtfc-fixed-start,
 table.dataTable thead tr > .dtfc-fixed-end,
 table.dataTable tfoot tr > .dtfc-fixed-start,
@@ -107,16 +113,6 @@ table.dataTable tfoot tr > .dtfc-fixed-end {
 table.dataTable tbody tr > .dtfc-fixed-start,
 table.dataTable tbody tr > .dtfc-fixed-end {
   background-color: var(--bs-table-bg);
-}
-table.dataTable.table-bordered > :not(caption) > * > * {
-  border-bottom-width: var(--bs-border-width);
-}
-table.dataTable.table-bordered > thead > * > * {
-  border-top-width: var(--bs-border-width) !important;
-}
-table.dataTable.table-bordered th:last-child,
-table.dataTable.table-bordered td:last-child {
-  border-right-color: var(--bs-table-border-color);
 }
 
 div.dtfc-top-blocker,
@@ -134,4 +130,38 @@ div.dt-scroll-body thead tr th {
 div.dt-scroll-headInner table.table-bordered tr th:first-child,
 div.dt-scroll-footInner table.table-bordered tr th:first-child {
   border-left-color: var(--bs-table-border-color) !important;
+}
+
+/*
+ * Bootstrap appears to directly set the colour, rather than using the variable
+ * when doing something like `table table-bordered border-primary`. Rather than
+ * needing to spell out all the rules that would be impacted by this, we set
+ * the variable as needed.
+ */
+.table.border-primary {
+  --bs-table-border-color: rgba(var(--bs-primary-rgb), var(--bs-border-opacity));
+}
+
+.table.border-secondary {
+  --bs-table-border-color: rgba(var(--bs-secondary-rgb), var(--bs-border-opacity));
+}
+
+.table.border-tertiary {
+  --bs-table-border-color: rgba(var(--bs-tertiary-rgb), var(--bs-border-opacity));
+}
+
+.table.border-success {
+  --bs-table-border-color: rgba(var(--bs-success-rgb), var(--bs-border-opacity));
+}
+
+.table.border-danger {
+  --bs-table-border-color: rgba(var(--bs-danger-rgb), var(--bs-border-opacity));
+}
+
+.table.border-warning {
+  --bs-table-border-color: rgba(var(--bs-warning-rgb), var(--bs-border-opacity));
+}
+
+.table.border-info {
+  --bs-table-border-color: rgba(var(--bs-info-rgb), var(--bs-border-opacity));
 }
